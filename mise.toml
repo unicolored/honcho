@@ -1,0 +1,12 @@
+[env]
+PROJECT_NAME = "honcho"
+CODE_WORK_BRANCH = "next"
+CODE_UPSTREAM_BRANCH = "main"
+RELEASE_VERSION = "3.7.0"
+
+[tasks.build]
+description = "Build the honcho docker image"
+run = [
+"docker build -t registry.coelis.cc/lab/honcho:${RELEASE_VERSION} -t registry.coelis.cc/lab/honcho:latest .",
+"docker build -t registry.coelis.cc/lab/honcho-mcp:${RELEASE_VERSION} -t registry.coelis.cc/lab/honcho-mcp:latest mcp"
+]
